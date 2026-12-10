@@ -198,7 +198,7 @@
             <span class="gada-icon">🔱🚩🔱</span>
             <h1>HANUMAN FAN<br>Old Free Fire Collections</h1>
             <div class="header-sub">Jai Bajrang Bali • All Classic Versions Hub</div>
-            <div class="sound-badge" id="soundToggle" onclick="toggleSound()">🔔 Temple Bell Sound: ON</div>
+            <div class="sound-badge" id="soundToggle" onclick="toggleSound(event)">🔔 Jai Bajrangbali Sound: ON</div>
         </div>
 
         <!-- 2018 Winter Update -->
@@ -237,8 +237,9 @@
         <div class="section">
             <div class="section-title">Old Free Fire 2021 (Money Heist)</div>
             <div class="link-list">
-                <a href="https://ffdark.store/#noticias" class="btn-link">💰 Open 2021 (Money Heist)</a>
-                <a href="https://youtu.be/iDClDyE4W24" class="btn-link btn-video">▶️ Watch Video for Setup</a>
+                <a href="https://cdn.memoriasdeumpanda.xyz/launcher/panda-launcher.apk" class="btn-link">📥 2021 for Android & PC</a>
+                <a href="https://ios.memoriasdeumpanda.xyz/https://youtu.be/sX56ZE5vmio" class="btn-link">🍎 2021 for iOS</a>
+                <a href="#" class="btn-link btn-video" onclick="return false;">⏳ Setup Video Coming Soon</a>
             </div>
         </div>
 
@@ -249,7 +250,7 @@
                 <a href="https://downloads.nostalgicff.in/" class="btn-link">📥 APK Download for 64-Bit Device</a>
                 <a href="https://downloads.nostalgicff.in/" class="btn-link">📥 APK Download for 32-Bit Mobile</a>
                 <a href="https://register192.nostalgicff.in/" class="btn-link">🔑 Get Your Key & Register ID</a>
-                <a href="https://youtu.be/t3nEh_eEPzo" class="btn-link btn-video">▶️ Watch Video for Setup</a>
+                <a href="https://youtu.be/sX56ZE5vmio" class="btn-link btn-video">▶️ Watch Video for Setup</a>
             </div>
         </div>
 
@@ -295,60 +296,56 @@
 
     <script>
         let soundEnabled = true;
-        let audioCtx = null;
+        // GitHub repo mein upload ki gayi file: 'jai_bajrang_bali.mp3'
+        const bajrangbaliAudio = new Audio('jai_bajrang_bali.mp3');
+        bajrangbaliAudio.preload = 'auto';
 
-        function toggleSound() {
-            soundEnabled = !soundEnabled;
-            const badge = document.getElementById('soundToggle');
-            badge.textContent = soundEnabled ? '🔔 Temple Bell Sound: ON' : '🔕 Temple Bell Sound: OFF';
-            if (soundEnabled) playTempleBell();
-        }
-
-        // Temple Bell / Divine Chime Sound using Web Audio API
-        function playTempleBell() {
+        function playBajrangbaliSound() {
             if (!soundEnabled) return;
             try {
-                if (!audioCtx) {
-                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                bajrangbaliAudio.currentTime = 0; // Har click par shuru se bajaye
+                const playPromise = bajrangbaliAudio.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {});
                 }
-                if (audioCtx.state === 'suspended') {
-                    audioCtx.resume();
-                }
-
-                const now = audioCtx.currentTime;
-                const freqs = [1046.5, 1567.98, 2093.0]; // C6, G6, C7 metallic bell harmonics
-
-                freqs.forEach((freq, idx) => {
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-
-                    osc.type = idx === 0 ? 'sine' : 'triangle';
-                    osc.frequency.setValueAtTime(freq, now);
-
-                    gain.gain.setValueAtTime(0.001, now);
-                    gain.gain.exponentialRampToValueAtTime(0.18 / (idx + 1), now + 0.015);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
-
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-
-                    osc.start(now);
-                    osc.stop(now + 0.9);
-                });
             } catch (e) {}
         }
 
-        // Attach bell sound to every link button with slight delay so sound plays cleanly before redirect
-        document.querySelectorAll('a.btn-link').forEach(link => {
-            link.addEventListener('click', function(e) {
-                if (!soundEnabled) return;
+        function toggleSound(event) {
+            event.stopPropagation();
+            soundEnabled = !soundEnabled;
+            const badge = document.getElementById('soundToggle');
+            badge.textContent = soundEnabled
+                ? '🔔 Jai Bajrangbali Sound: ON'
+                : '🔕 Jai Bajrangbali Sound: OFF';
+            if (soundEnabled) {
+                playBajrangbaliSound();
+            } else {
+                bajrangbaliAudio.pause();
+                bajrangbaliAudio.currentTime = 0;
+            }
+        }
+
+        // Page par kahin bhi tap/click karne par sound bajega
+        document.addEventListener('click', function (e) {
+            if (!soundEnabled) return;
+
+            const link = e.target.closest('a.btn-link');
+            if (link && link.getAttribute('href') && link.getAttribute('href') !== '#') {
                 e.preventDefault();
-                const targetUrl = this.href;
-                playTempleBell();
+                const targetUrl = link.href;
+                playBajrangbaliSound();
+                // ~2.5 sec baad link open hoga taaki 3 sec ki clip ka sound sunai de
                 setTimeout(() => {
                     window.location.href = targetUrl;
-                }, 260);
-            });
+                }, 2500);
+                return;
+            }
+
+            // Kisi khali jagah ya card par click karne par bhi sound bajega
+            if (!e.target.closest('#soundToggle')) {
+                playBajrangbaliSound();
+            }
         });
     </script>
 </body>
