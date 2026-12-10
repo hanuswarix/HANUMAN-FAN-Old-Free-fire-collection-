@@ -45,6 +45,9 @@
             margin-bottom: 4px;
             filter: drop-shadow(0 0 8px #fde047);
             animation: pulseGlow 2.5s infinite alternate;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
 
         @keyframes pulseGlow {
@@ -190,12 +193,62 @@
             cursor: pointer;
         }
     </style>
+
+    <script>
+        // ==========================================
+        // Clean URL VPLink Access Lock (No ?key= needed)
+        // ==========================================
+        const VPLINK_URL = "https://vplink.in/i5Vdot";
+        let allowedViaButton = false;
+
+        (function checkAccess() {
+            const ref = (document.referrer || "").toLowerCase();
+            const cameFromVPLink = ref.includes("vplink");
+
+            if (cameFromVPLink) {
+                try {
+                    sessionStorage.setItem("hanuman_verified", "true");
+                } catch (e) {}
+                return;
+            }
+
+            let isVerified = false;
+            try {
+                isVerified = sessionStorage.getItem("hanuman_verified") === "true";
+            } catch (e) {}
+
+            if (!isVerified) {
+                window.location.replace(VPLINK_URL);
+            }
+        })();
+
+        document.addEventListener("visibilitychange", function () {
+            if (document.visibilityState === "hidden") {
+                if (!allowedViaButton) {
+                    try {
+                        sessionStorage.removeItem("hanuman_verified");
+                    } catch (e) {}
+                }
+            } else if (document.visibilityState === "visible") {
+                let isVerified = false;
+                try {
+                    isVerified = sessionStorage.getItem("hanuman_verified") === "true";
+                } catch (e) {}
+
+                if (!isVerified) {
+                    window.location.replace(VPLINK_URL);
+                } else {
+                    allowedViaButton = false;
+                }
+            }
+        });
+    </script>
 </head>
 <body>
     <div class="container">
         <!-- Header -->
         <div class="header-card">
-            <span class="gada-icon">🔱🚩🔱</span>
+            <span class="gada-icon" id="secretTapZone">🔱🚩🔱</span>
             <h1>HANUMAN FAN<br>Old Free Fire Collections</h1>
             <div class="header-sub">Jai Bajrang Bali • All Classic Versions Hub</div>
             <div class="sound-badge" id="soundToggle" onclick="toggleSound(event)">🔔 Jai Bajrangbali Sound: ON</div>
@@ -296,14 +349,50 @@
 
     <script>
         let soundEnabled = true;
-        // GitHub repo mein upload ki gayi file: 'jai_bajrang_bali.mp3'
         const bajrangbaliAudio = new Audio('jai_bajrang_bali.mp3');
         bajrangbaliAudio.preload = 'auto';
+
+        // Strict 5-tap silent unlock on #secretTapZone
+        (function setupSilentTapUnlock() {
+            const tapZone = document.getElementById('secretTapZone');
+            if (!tapZone) return;
+
+            let tapCount = 0;
+            let tapTimer = null;
+            const REQUIRED_TAPS = 5;
+            const WINDOW_MS = 1500;
+
+            tapZone.addEventListener('click', function (e) {
+                e.stopPropagation();
+                tapCount += 1;
+
+                if (tapTimer) {
+                    clearTimeout(tapTimer);
+                }
+
+                if (tapCount === REQUIRED_TAPS) {
+                    tapCount = 0;
+                    try {
+                        sessionStorage.setItem('hanuman_verified', 'true');
+                    } catch (err) {}
+                    return;
+                }
+
+                if (tapCount > REQUIRED_TAPS) {
+                    tapCount = 0;
+                    return;
+                }
+
+                tapTimer = setTimeout(() => {
+                    tapCount = 0;
+                }, WINDOW_MS);
+            });
+        })();
 
         function playBajrangbaliSound() {
             if (!soundEnabled) return;
             try {
-                bajrangbaliAudio.currentTime = 0; // Har click par shuru se bajaye
+                bajrangbaliAudio.currentTime = 0;
                 const playPromise = bajrangbaliAudio.play();
                 if (playPromise !== undefined) {
                     playPromise.catch(() => {});
@@ -326,24 +415,24 @@
             }
         }
 
-        // Page par kahin bhi tap/click karne par sound bajega
         document.addEventListener('click', function (e) {
-            if (!soundEnabled) return;
-
             const link = e.target.closest('a.btn-link');
+
             if (link && link.getAttribute('href') && link.getAttribute('href') !== '#') {
-                e.preventDefault();
-                const targetUrl = link.href;
-                playBajrangbaliSound();
-                // ~2.5 sec baad link open hoga taaki 3 sec ki clip ka sound sunai de
-                setTimeout(() => {
-                    window.location.href = targetUrl;
-                }, 2500);
+                allowedViaButton = true;
+
+                if (soundEnabled) {
+                    e.preventDefault();
+                    const targetUrl = link.href;
+                    playBajrangbaliSound();
+                    setTimeout(() => {
+                        window.location.href = targetUrl;
+                    }, 2500);
+                }
                 return;
             }
 
-            // Kisi khali jagah ya card par click karne par bhi sound bajega
-            if (!e.target.closest('#soundToggle')) {
+            if (soundEnabled && !e.target.closest('#soundToggle')) {
                 playBajrangbaliSound();
             }
         });
