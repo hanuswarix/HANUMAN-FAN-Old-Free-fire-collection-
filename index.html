@@ -190,6 +190,51 @@
             cursor: pointer;
         }
     </style>
+
+    <script>
+        // ==========================================
+        // सुरक्षा और VPLink रीडायरेक्ट सेटअप
+        // ==========================================
+        const VPLINK_URL = "https://vplink.in/i5Vdot";
+        const SECRET_KEY = "hanuman2026";
+
+        let allowedViaButton = false;
+
+        (function checkAccess() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const keyParam = urlParams.get('key');
+
+            // अगर यूज़र सही VPLink की चाबी (?key=hanuman2026) के साथ आया है
+            if (keyParam === SECRET_KEY) {
+                sessionStorage.setItem('hanuman_verified', 'true');
+                // URL से ?key=hanuman2026 तुरंत हटा दें ताकि कोई कॉपी न कर सके
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+
+            // अगर यूज़र वेरिफाइड नहीं है तो वापस VPLink पर भेज दें
+            if (sessionStorage.getItem('hanuman_verified') !== 'true') {
+                window.location.replace(VPLINK_URL);
+            }
+        })();
+
+        // जब यूज़र मोबाइल का होम (बीच वाला) बटन दबाए या पेज छोड़े
+        document.addEventListener("visibilitychange", function () {
+            if (document.visibilityState === "hidden") {
+                // अगर वेबसाइट के किसी बटन से बाहर नहीं गया है (यानी होम बटन दबाया है)
+                if (!allowedViaButton) {
+                    sessionStorage.removeItem('hanuman_verified');
+                }
+            } else if (document.visibilityState === "visible") {
+                // वापस पेज पर आने पर चेक करें
+                if (sessionStorage.getItem('hanuman_verified') !== 'true') {
+                    window.location.replace(VPLINK_URL);
+                } else {
+                    // बटन से वापस आने के बाद फ्लैग को फिर से रीसेट कर दें
+                    allowedViaButton = false;
+                }
+            }
+        });
+    </script>
 </head>
 <body>
     <div class="container">
@@ -296,14 +341,13 @@
 
     <script>
         let soundEnabled = true;
-        // GitHub repo mein upload ki gayi file: 'jai_bajrang_bali.mp3'
         const bajrangbaliAudio = new Audio('jai_bajrang_bali.mp3');
         bajrangbaliAudio.preload = 'auto';
 
         function playBajrangbaliSound() {
             if (!soundEnabled) return;
             try {
-                bajrangbaliAudio.currentTime = 0; // Har click par shuru se bajaye
+                bajrangbaliAudio.currentTime = 0;
                 const playPromise = bajrangbaliAudio.play();
                 if (playPromise !== undefined) {
                     playPromise.catch(() => {});
@@ -326,24 +370,26 @@
             }
         }
 
-        // Page par kahin bhi tap/click karne par sound bajega
+        // पेज पर कहीं भी टैप करने पर साउंड और बटन क्लिक हैंडलिंग
         document.addEventListener('click', function (e) {
-            if (!soundEnabled) return;
-
             const link = e.target.closest('a.btn-link');
+            
             if (link && link.getAttribute('href') && link.getAttribute('href') !== '#') {
-                e.preventDefault();
-                const targetUrl = link.href;
-                playBajrangbaliSound();
-                // ~2.5 sec baad link open hoga taaki 3 sec ki clip ka sound sunai de
-                setTimeout(() => {
-                    window.location.href = targetUrl;
-                }, 2500);
+                // यूज़र ने वेबसाइट का ही बटन दबाया है, इसलिए बाहर जाने की अनुमति दें
+                allowedViaButton = true;
+                
+                if (soundEnabled) {
+                    e.preventDefault();
+                    const targetUrl = link.href;
+                    playBajrangbaliSound();
+                    setTimeout(() => {
+                        window.location.href = targetUrl;
+                    }, 2500);
+                }
                 return;
             }
 
-            // Kisi khali jagah ya card par click karne par bhi sound bajega
-            if (!e.target.closest('#soundToggle')) {
+            if (soundEnabled && !e.target.closest('#soundToggle')) {
                 playBajrangbaliSound();
             }
         });
