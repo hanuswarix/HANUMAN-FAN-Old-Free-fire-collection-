@@ -193,47 +193,34 @@
 
     <script>
         // ==========================================
-        // सुरक्षा और VPLink रीडायरेक्ट सेटअप
+        // VPLink Access Check (Loop-safe)
         // ==========================================
         const VPLINK_URL = "https://vplink.in/i5Vdot";
         const SECRET_KEY = "hanuman2026";
-
-        let allowedViaButton = false;
 
         (function checkAccess() {
             const urlParams = new URLSearchParams(window.location.search);
             const keyParam = urlParams.get('key');
 
-            // अगर यूज़र सही VPLink की चाबी (?key=hanuman2026) के साथ आया है
             if (keyParam === SECRET_KEY) {
-                sessionStorage.setItem('hanuman_verified', 'true');
-                // URL से ?key=hanuman2026 तुरंत हटा दें ताकि कोई कॉपी न कर सके
-                window.history.replaceState({}, document.title, window.location.pathname);
+                try {
+                    sessionStorage.setItem('hanuman_verified', 'true');
+                } catch (e) {}
+                if (window.history && window.history.replaceState) {
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
+                return;
             }
 
-            // अगर यूज़र वेरिफाइड नहीं है तो वापस VPLink पर भेज दें
-            if (sessionStorage.getItem('hanuman_verified') !== 'true') {
+            let isVerified = false;
+            try {
+                isVerified = sessionStorage.getItem('hanuman_verified') === 'true';
+            } catch (e) {}
+
+            if (!isVerified && window.location.href.indexOf(VPLINK_URL) === -1) {
                 window.location.replace(VPLINK_URL);
             }
         })();
-
-        // जब यूज़र मोबाइल का होम (बीच वाला) बटन दबाए या पेज छोड़े
-        document.addEventListener("visibilitychange", function () {
-            if (document.visibilityState === "hidden") {
-                // अगर वेबसाइट के किसी बटन से बाहर नहीं गया है (यानी होम बटन दबाया है)
-                if (!allowedViaButton) {
-                    sessionStorage.removeItem('hanuman_verified');
-                }
-            } else if (document.visibilityState === "visible") {
-                // वापस पेज पर आने पर चेक करें
-                if (sessionStorage.getItem('hanuman_verified') !== 'true') {
-                    window.location.replace(VPLINK_URL);
-                } else {
-                    // बटन से वापस आने के बाद फ्लैग को फिर से रीसेट कर दें
-                    allowedViaButton = false;
-                }
-            }
-        });
     </script>
 </head>
 <body>
@@ -370,14 +357,10 @@
             }
         }
 
-        // पेज पर कहीं भी टैप करने पर साउंड और बटन क्लिक हैंडलिंग
         document.addEventListener('click', function (e) {
             const link = e.target.closest('a.btn-link');
-            
+
             if (link && link.getAttribute('href') && link.getAttribute('href') !== '#') {
-                // यूज़र ने वेबसाइट का ही बटन दबाया है, इसलिए बाहर जाने की अनुमति दें
-                allowedViaButton = true;
-                
                 if (soundEnabled) {
                     e.preventDefault();
                     const targetUrl = link.href;
