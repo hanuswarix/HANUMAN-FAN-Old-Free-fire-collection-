@@ -69,4 +69,284 @@
 
         /* Section Cards */
         .section {
-            background: linear-gradient(180deg, rgba(67, 20, 7, 0.88) 0%, rgba(35, 10, 4, 0.
+            background: linear-gradient(180deg, rgba(67, 20, 7, 0.88) 0%, rgba(35, 10, 4, 0.95) 100%);
+            border: 1.5px solid rgba(251, 191, 36, 0.45);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed rgba(251, 191, 36, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::before {
+            content: "🚩";
+            font-size: 17px;
+        }
+
+        .note {
+            font-size: 12px;
+            color: #fdba74;
+            background: rgba(234, 88, 12, 0.15);
+            border-left: 3px solid #f97316;
+            padding: 7px 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .link-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        /* Hanuman Saffron & Gold Buttons */
+        a.btn-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(90deg, #f97316 0%, #ea580c 50%, #c2410c 100%);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 13px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 13.5px;
+            text-align: center;
+            border: 1.5px solid #fcd34d;
+            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        a.btn-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(251, 191, 36, 0.55);
+            background: linear-gradient(90deg, #fb923c 0%, #f97316 50%, #ea580c 100%);
+        }
+
+        a.btn-link:active {
+            transform: scale(0.97);
+        }
+
+        /* Video Button Style */
+        a.btn-video {
+            background: linear-gradient(90deg, #b91c1c 0%, #991b1b 50%, #7f1d1d 100%);
+            border-color: #fca5a5;
+            box-shadow: 0 4px 12px rgba(185, 28, 28, 0.4);
+        }
+
+        a.btn-video:hover {
+            background: linear-gradient(90deg, #dc2626 0%, #b91c1c 100%);
+            box-shadow: 0 6px 16px rgba(248, 113, 113, 0.5);
+        }
+
+        /* Discord Button Style */
+        a.btn-discord {
+            background: linear-gradient(90deg, #d97706 0%, #b45309 100%);
+            border: 2px solid #fef08a;
+            color: #fef9c3;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 28px;
+            padding: 18px 12px;
+            background: linear-gradient(135deg, rgba(154, 52, 18, 0.4), rgba(69, 10, 10, 0.7));
+            border: 1.5px solid #f59e0b;
+            border-radius: 16px;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #fde047;
+            font-weight: 800;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.25);
+        }
+
+        /* Sound Toggle Pill */
+        .sound-badge {
+            display: inline-block;
+            margin-top: 8px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid #fbbf24;
+            color: #fde047;
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header-card">
+            <span class="gada-icon">🔱🚩🔱</span>
+            <h1>HANUMAN FAN<br>Old Free Fire Collections</h1>
+            <div class="header-sub">Jai Bajrang Bali • All Classic Versions Hub</div>
+            <div class="sound-badge" id="soundToggle" onclick="toggleSound(event)">🔔 Jai Bajrangbali Sound: ON</div>
+        </div>
+
+        <!-- 2018 Winter Update -->
+        <div class="section">
+            <div class="section-title">2018 Winter Update</div>
+            <div class="link-list">
+                <a href="https://downloads.nostalgicff.in/" class="btn-link">⚡ 2018 Winter Update Download</a>
+                <a href="https://ff126.nostalgicff.in/register" class="btn-link">📝 Register Here</a>
+                <a href="#" class="btn-link btn-video" onclick="return false;">⏳ Setup Video Coming Soon</a>
+            </div>
+        </div>
+
+        <!-- 2019 -->
+        <div class="section">
+            <div class="section-title">New Old Free Fire 2019 (Without Key)</div>
+            <div class="link-list">
+                <a href="https://www.mediafire.com/file/gkzigob00jx4738/Barbosa_Project_1.39_base_%2528fix-crash%2529_%25281%2529.apk/file" class="btn-link">🔥 New Best 2019 APK</a>
+                <a href="https://youtu.be/WXdx7ReemKQ" class="btn-link btn-video">▶️ Watch Video for Setup</a>
+                <a href="https://www.mediafire.com/file/xd0hkbhe3qzfcij/BLGEXACT-full.apk/file" class="btn-link">🎧 Old Free Fire 2019 with DJ Alok</a>
+                <a href="http://jekxnostalgie.online/register" class="btn-link">🆔 Register ID for DJ Alok 2019 (Optional)</a>
+                <a href="https://youtu.be/Uzj93QAfTYw" class="btn-link btn-video">▶️ Watch Video for Setup (DJ Alok)</a>
+            </div>
+        </div>
+
+        <!-- 2020 -->
+        <div class="section">
+            <div class="section-title">Old Free Fire 2020 (CR7 Update)</div>
+            <div class="link-list">
+                <a href="https://downloads.nostalgicff.in/" class="btn-link">⚡ Download 2020 APK</a>
+                <a href="https://register157.nostalgicff.in/" class="btn-link">🆔 ID for 2020</a>
+                <a href="https://youtu.be/I0vd8TQIiPQ" class="btn-link btn-video">▶️ Watch Video for Setup</a>
+            </div>
+        </div>
+
+        <!-- 2021 -->
+        <div class="section">
+            <div class="section-title">Old Free Fire 2021 (Money Heist)</div>
+            <div class="link-list">
+                <a href="https://cdn.memoriasdeumpanda.xyz/launcher/panda-launcher.apk" class="btn-link">📥 2021 for Android & PC</a>
+                <a href="https://ios.memoriasdeumpanda.xyz/https://youtu.be/sX56ZE5vmio" class="btn-link">🍎 2021 for iOS</a>
+                <a href="#" class="btn-link btn-video" onclick="return false;">⏳ Setup Video Coming Soon</a>
+            </div>
+        </div>
+
+        <!-- 2022 -->
+        <div class="section">
+            <div class="section-title">Old Free Fire 2022</div>
+            <div class="link-list">
+                <a href="https://downloads.nostalgicff.in/" class="btn-link">📥 APK Download for 64-Bit Device</a>
+                <a href="https://downloads.nostalgicff.in/" class="btn-link">📥 APK Download for 32-Bit Mobile</a>
+                <a href="https://register192.nostalgicff.in/" class="btn-link">🔑 Get Your Key & Register ID</a>
+                <a href="https://youtu.be/sX56ZE5vmio" class="btn-link btn-video">▶️ Watch Video for Setup</a>
+            </div>
+        </div>
+
+        <!-- 2023 -->
+        <div class="section">
+            <div class="section-title">Old Free Fire 2023</div>
+            <div class="link-list">
+                <a href="https://www.mediafire.com/file/5w0kjh38wjjypwj/Barbosa_Project_2023_arm64_fix-blue-screen.apk/file" class="btn-link">⚡ 2023 (Main) APK</a>
+                <a href="https://www.mediafire.com/file/aemry5wxam1es7r/Barbosa_Project_2023_ARMV7_fix-blue-screen.apk/file" class="btn-link">🛠️ 2023 Backup APK (If Main Not Work)</a>
+                <a href="https://youtu.be/_ga8qpWLQTs" class="btn-link btn-video">▶️ Watch Video for Setup</a>
+            </div>
+            <div class="note">⏳ Old Free Fire 2024 coming soon...</div>
+        </div>
+
+        <!-- 2025 -->
+        <div class="section">
+            <div class="section-title">Old FF 2025 APK & Files</div>
+            <div class="link-list">
+                <a href="https://www.mediafire.com/file/oqcs0ckgxfs9ig6/Project+Kallix+2025+32+bits.apk/file" class="btn-link">⚡ Free Fire 2025 (32-Bit)</a>
+                <a href="https://www.mediafire.com/file/l0260diux9ndg16/Project_Kallix_2025_64_bits.apk/file" class="btn-link">⚡ Free Fire 2025 (64-Bit)</a>
+                <a href="https://play.google.com/store/apps/details?id=ru.zdevs.zarchiver" class="btn-link">📁 ZArchiver App Link</a>
+                <a href="https://www.mediafire.com/file/ph6113ijbkc182o/main.2019118693.com.dts.freefireth.obb/file" class="btn-link">📦 OBB File Link</a>
+                <a href="https://www.mediafire.com/file/oc16q0pt7kj7itw/localConfig.json/file" class="btn-link">⚙️ New LocalConfig Link</a>
+                <a href="https://youtu.be/fQUklxW7asA" class="btn-link btn-video">▶️ Watch Tutorial: How to Setup</a>
+            </div>
+        </div>
+
+        <!-- Discord -->
+        <div class="section">
+            <div class="section-title">Join Discord Community</div>
+            <div class="link-list">
+                <a href="https://discord.gg/V6SA6DYzex" class="btn-link btn-discord">💬 Join Discord for More Updates & Direct Contact</a>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            🥰 JAI SHREE HANUMAN JI 💖<br>
+            🥰 JAI SHREE SITARAM JI 💖<br>
+            😇 BOLO JAI BAJRANG BALI ⚡❤️
+        </div>
+    </div>
+
+    <script>
+        let soundEnabled = true;
+        // GitHub repo mein upload ki gayi file: 'jai_bajrang_bali.mp3'
+        const bajrangbaliAudio = new Audio('jai_bajrang_bali.mp3');
+        bajrangbaliAudio.preload = 'auto';
+
+        function playBajrangbaliSound() {
+            if (!soundEnabled) return;
+            try {
+                bajrangbaliAudio.currentTime = 0; // Har click par shuru se bajaye
+                const playPromise = bajrangbaliAudio.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {});
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound(event) {
+            event.stopPropagation();
+            soundEnabled = !soundEnabled;
+            const badge = document.getElementById('soundToggle');
+            badge.textContent = soundEnabled
+                ? '🔔 Jai Bajrangbali Sound: ON'
+                : '🔕 Jai Bajrangbali Sound: OFF';
+            if (soundEnabled) {
+                playBajrangbaliSound();
+            } else {
+                bajrangbaliAudio.pause();
+                bajrangbaliAudio.currentTime = 0;
+            }
+        }
+
+        // Page par kahin bhi tap/click karne par sound bajega
+        document.addEventListener('click', function (e) {
+            if (!soundEnabled) return;
+
+            const link = e.target.closest('a.btn-link');
+            if (link && link.getAttribute('href') && link.getAttribute('href') !== '#') {
+                e.preventDefault();
+                const targetUrl = link.href;
+                playBajrangbaliSound();
+                // ~2.5 sec baad link open hoga taaki 3 sec ki clip ka sound sunai de
+                setTimeout(() => {
+                    window.location.href = targetUrl;
+                }, 2500);
+                return;
+            }
+
+            // Kisi khali jagah ya card par click karne par bhi sound bajega
+            if (!e.target.closest('#soundToggle')) {
+                playBajrangbaliSound();
+            }
+        });
+    </script>
+</body>
+</html>
